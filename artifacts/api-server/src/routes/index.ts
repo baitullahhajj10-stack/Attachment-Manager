@@ -7,6 +7,7 @@ import testimonialsRouter from "./testimonials";
 import faqsRouter from "./faqs";
 import settingsRouter from "./settings";
 import adminRouter from "./admin";
+import storageRouter from "./storage";
 
 const router: IRouter = Router();
 
@@ -18,5 +19,6 @@ router.use("/testimonials", testimonialsRouter);
 router.use("/faqs", faqsRouter);
 router.use("/settings", settingsRouter);
 router.use("/admin", adminRouter);
+router.use(storageRouter);
 
 export default router;
