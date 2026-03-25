@@ -1,0 +1,18 @@
+packages:
+  "framer-motion": "For smooth page transitions and scroll-triggered animations in the home page"
+  "@hookform/resolvers": "Zod validation integration with react-hook-form for checkout and admin forms"
+  "recharts": "Data visualization for admin dashboard"
+  "date-fns": "For formatting order dates in admin and track order pages"
+  "lucide-react": "Using standard lucide icons"
+
+images:
+  - path: "artifacts/organic-store/public/images/hero-bg.png"
+    description: "Beautiful rustic wooden table with fresh organic honey jars, fresh green mustard leaves, and warm golden sunlight filtering through, photorealistic premium organic aesthetic"
+    aspect_ratio: "16:9"
+  - path: "artifacts/organic-store/public/images/pattern.png"
+    description: "Subtle seamless geometric mandala pattern in very light warm cream and pale green, suitable for a background texture"
+    aspect_ratio: "1:1"
+
+notes:
+  - "The app uses @workspace/api-client-react for all API queries and mutations."
+  - "Admin auth checks /api/admin/me; context provides global admin state."

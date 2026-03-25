@@ -1,6 +1,8 @@
 import express, { type Express } from "express";
 import cors from "cors";
 import pinoHttp from "pino-http";
+import cookieParser from "cookie-parser";
+import cookieSession from "cookie-session";
 import router from "./routes";
 import { logger } from "./lib/logger";
 
@@ -25,9 +27,18 @@ app.use(
     },
   }),
 );
-app.use(cors());
+app.use(cors({ credentials: true, origin: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+app.use(cookieSession({
+  name: "session",
+  keys: [process.env.SESSION_SECRET || "organic-store-secret-2024"],
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+  secure: false,
+  httpOnly: true,
+  sameSite: "lax",
+}));
 
 app.use("/api", router);
 

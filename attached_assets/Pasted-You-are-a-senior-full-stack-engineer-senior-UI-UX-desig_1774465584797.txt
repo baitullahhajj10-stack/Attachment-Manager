@@ -1,0 +1,428 @@
+You are a senior full-stack engineer, senior UI/UX designer, senior product architect, and senior QA engineer.
+
+Your task is to build a COMPLETE, PRODUCTION-READY, FULL-STACK ecommerce website for a Bangladeshi natural and organic products brand, inspired by the business model and feature depth of naturobd-style organic ecommerce websites, but with a unique original design, original codebase, and premium modern branding.
+
+IMPORTANT:
+- Do not create a partial demo
+- Do not create only frontend
+- Do not leave placeholder logic unfinished
+- Build the full website with frontend and backend
+- Create all required pages, components, API logic, admin dashboard, authentication, database models, validation, and order flow
+- The output must be a fully structured, scalable, maintainable, responsive full-stack application
+
+==================================================
+TECH STACK
+==================================================
+
+Use this stack:
+- Next.js latest stable version with App Router
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Framer Motion
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Storage
+- Zod for validation
+- React Hook Form for forms
+- Lucide icons
+- Server-friendly architecture
+- SEO-friendly structure
+
+==================================================
+PROJECT GOAL
+==================================================
+
+Build a premium organic products ecommerce website for Bangladesh.
+
+The website will sell:
+- Sundarban honey
+- Ghee
+- Mustard oil
+- Black seed oil
+- Dates / date syrup / date molasses
+- Herbal powder
+- Organic food combo packages
+- Gift/combo packs
+
+The brand feeling should be:
+- Natural
+- Trustworthy
+- Premium
+- Clean
+- Healthy
+- Modern Bangladeshi ecommerce
+- Mobile-first
+- Fast and conversion-focused
+
+==================================================
+CORE REQUIREMENTS
+==================================================
+
+Build the following complete modules:
+
+1. Public Website
+2. Customer Shopping Flow
+3. Cart and Checkout System
+4. Firebase Backend Integration
+5. Authentication System
+6. Admin Dashboard
+7. Product and Order Management
+8. SEO and Performance Optimization
+9. Reusable Design System
+10. Validation and Error Handling
+
+==================================================
+PUBLIC WEBSITE PAGES
+==================================================
+
+Create these pages:
+
+1. Home Page
+2. Shop / All Products Page
+3. Category Page
+4. Product Details Page
+5. Combo Offers Page
+6. About Us Page
+7. Contact Page
+8. FAQ Page
+9. Track Order Page
+10. Privacy Policy Page
+11. Refund / Return Policy Page
+12. Terms & Conditions Page
+13. 404 Page
+
+==================================================
+HOME PAGE SECTIONS
+==================================================
+
+Home page must include:
+
+- Top announcement bar
+- Sticky responsive navbar
+- Hero section with premium organic brand message
+- Featured products section
+- Best sellers section
+- Combo offers section
+- Categories section
+- Why choose us section
+- Benefits / trust badges section
+- Customer reviews / testimonials
+- FAQ preview section
+- Blog/news preview placeholder section
+- Contact CTA section
+- Beautiful footer with important links, phone, WhatsApp, email, address, social icons
+
+==================================================
+SHOP FEATURES
+==================================================
+
+Shop page must support:
+
+- Product grid
+- Category filters
+- Price filter
+- Search
+- Sort by newest
+- Sort by price low to high
+- Sort by price high to low
+- Sort by popularity
+- Stock filtering
+- Responsive pagination or load more
+- Empty state
+- Skeleton loading state
+
+==================================================
+PRODUCT DETAILS PAGE
+==================================================
+
+Each product page must include:
+
+- Product gallery
+- Product name in Bangla and English
+- Short description
+- Full description
+- Benefits
+- Ingredients
+- Usage instructions
+- Stock status
+- Regular price
+- Discount price if available
+- Quantity selector
+- Add to cart
+- Buy now
+- WhatsApp order button
+- Delivery info
+- Return info
+- Customer reviews section
+- Related products
+- Share buttons
+
+==================================================
+CART & CHECKOUT
+==================================================
+
+Create a complete shopping flow:
+
+Cart page:
+- View items
+- Increase/decrease quantity
+- Remove item
+- Clear cart
+- Promo code placeholder
+- Cart summary
+- Delivery fee logic placeholder with configurable values
+
+Checkout page:
+- Customer name
+- Phone number
+- Full address
+- Area / city
+- Delivery note
+- Order note
+- Payment method selector
+- Cash on Delivery as default
+- Optional online payment placeholder architecture
+- Order summary
+- Form validation
+- Order confirmation page
+
+==================================================
+AUTHENTICATION
+==================================================
+
+Use Firebase Authentication.
+
+Implement:
+- Admin login
+- Admin route protection
+- Session-safe auth state handling
+- Secure logout
+- Role-based access support structure
+
+At minimum support:
+- Admin role
+- Optional future support for customer accounts
+
+==================================================
+ADMIN DASHBOARD
+==================================================
+
+Create a secure admin dashboard with the following sections:
+
+1. Dashboard Overview
+- Total products
+- Total orders
+- Pending orders
+- Confirmed orders
+- Delivered orders
+- Revenue summary placeholder
+- Recent orders widget
+
+2. Product Management
+- Add product
+- Edit product
+- Delete product
+- Upload product images
+- Manage categories
+- Product status active/inactive
+- Featured toggle
+- Best seller toggle
+
+3. Order Management
+- View all orders
+- Search orders
+- Filter by status
+- Open order details
+- Update order status
+- Status options: pending, confirmed, processing, shipped, delivered, cancelled
+
+4. Testimonials Management
+- Add/edit/delete testimonials
+
+5. FAQ Management
+- Add/edit/delete FAQ items
+
+6. Site Settings
+- Brand name
+- Phone
+- WhatsApp
+- Email
+- Address
+- Social links
+- Announcement bar text
+
+==================================================
+DATABASE DESIGN
+==================================================
+
+Create Firestore collections and types for:
+
+- users
+- products
+- categories
+- orders
+- testimonials
+- faqs
+- settings
+- coupons (optional architecture)
+- reviews (optional architecture)
+
+Define complete TypeScript types/interfaces for all entities.
+
+Each product should support:
+- id
+- slug
+- banglaName
+- englishName
+- shortDescription
+- description
+- price
+- discountPrice
+- stock
+- categoryId
+- images
+- featured
+- bestSeller
+- active
+- benefits
+- ingredients
+- usageInstructions
+- tags
+- createdAt
+- updatedAt
+
+Each order should support:
+- id
+- customerName
+- phone
+- address
+- area
+- note
+- items
+- subtotal
+- deliveryCharge
+- total
+- paymentMethod
+- orderStatus
+- createdAt
+- updatedAt
+
+==================================================
+DESIGN SYSTEM
+==================================================
+
+Create a premium design language.
+
+Color palette:
+- Primary green
+- Soft cream background
+- Honey-gold accent
+- Deep neutral text
+- Soft border colors
+
+Design style:
+- Clean
+- Premium
+- Organic
+- High-conversion ecommerce
+- Soft shadows
+- Rounded cards
+- Elegant spacing
+- Strong typography hierarchy
+- Modern mobile-first interface
+
+Use tasteful animation:
+- subtle reveal animation
+- hover states
+- card transitions
+- button micro-interactions
+- section entrance animation
+
+==================================================
+BANGLA SUPPORT
+==================================================
+
+The website must support Bangla-friendly UI.
+
+Requirements:
+- Bangla and English product naming
+- Bangla-friendly font rendering strategy
+- Layout that supports longer Bangla text gracefully
+- Form labels that can be adapted for Bangla later
+- Keep code ready for future i18n expansion
+
+==================================================
+SEO & PERFORMANCE
+==================================================
+
+Implement:
+- metadata for every page
+- dynamic product metadata
+- semantic HTML
+- optimized image usage
+- clean URL structure
+- sitemap-ready architecture
+- robots-ready architecture
+- fast loading practices
+- component splitting where appropriate
+
+==================================================
+CODE QUALITY
+==================================================
+
+You must generate:
+- clean folder structure
+- reusable components
+- strongly typed code
+- meaningful file naming
+- utility functions
+- proper validation
+- loading states
+- error states
+- empty states
+- maintainable architecture
+
+==================================================
+DELIVERABLES
+==================================================
+
+Generate the FULL project including:
+
+1. Complete folder structure
+2. All required pages
+3. Reusable UI components
+4. Firebase config placeholders
+5. Firestore service functions
+6. Auth logic
+7. CRUD logic for admin
+8. Cart logic
+9. Checkout logic
+10. Mock seed data
+11. TypeScript types
+12. Form validation
+13. Example environment variables
+14. Setup instructions
+15. Deployment notes
+
+==================================================
+IMPORTANT OUTPUT RULES
+==================================================
+
+- Build real code, not pseudo-code
+- Do not skip backend logic
+- Do not leave TODO comments for critical features
+- Do not generate a toy demo
+- Make the codebase modular and scalable
+- Create a complete working MVP that can be extended into production
+- Include sample data so the UI looks complete immediately
+- Ensure admin dashboard is functional
+- Ensure order submission stores data in Firestore
+- Ensure product CRUD works with Firestore and Storage
+- Ensure route structure is production-friendly
+
+At the end, provide:
+1. Full file structure
+2. Key implementation notes
+3. Environment variables needed
+4. Step-by-step run instructions
