@@ -4,14 +4,18 @@ import { useListProducts, useListCategories, useListTestimonials, useGetSettings
 import { ProductCard } from "@/components/product/ProductCard";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, ShieldCheck, Leaf, Truck, Star } from "lucide-react";
+import { ArrowRight, ShieldCheck, Leaf, Truck, Star, PackageOpen } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Home() {
-  const { data: featuredProducts, isLoading: loadingFeatured } = useListProducts({ featured: true, limit: 8 });
-  const { data: categories, isLoading: loadingCategories } = useListCategories();
+  const { data: featuredData, isLoading: loadingFeatured, isError: featuredError } = useListProducts({ featured: true, limit: 8 });
+  const { data: allProductsData, isLoading: loadingAll } = useListProducts(
+    { active: true, limit: 8, sort: "newest" },
+    { query: { enabled: (featuredData?.products?.length ?? 1) === 0 } }
+  );
+  const { data: categories, isLoading: loadingCategories, isError: categoriesError } = useListCategories();
   const { data: testimonials } = useListTestimonials({ active: true });
   const { data: settings } = useGetSettings();
 
@@ -21,6 +25,18 @@ export default function Home() {
     viewport: { once: true, margin: "-100px" },
     transition: { duration: 0.6 }
   };
+
+  // Use featured products; fall back to recent active products if no featured exist
+  const featuredProducts = featuredData?.products ?? [];
+  const showingFallback = !loadingFeatured && !featuredError && featuredProducts.length === 0;
+  const displayProducts = showingFallback
+    ? (allProductsData?.products ?? [])
+    : featuredProducts;
+  const productSectionTitle = showingFallback ? "Our Products" : "Featured Products";
+  const isLoadingProducts = loadingFeatured || (showingFallback && loadingAll);
+
+  // Only show active categories
+  const activeCategories = (categories ?? []).filter(c => c.active).slice(0, 6);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -110,17 +126,28 @@ export default function Home() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
                 {[...Array(4)].map((_, i) => <Skeleton key={i} className="aspect-square rounded-2xl" />)}
               </div>
+            ) : categoriesError || activeCategories.length === 0 ? (
+              <p className="text-center text-muted-foreground py-8">
+                {categoriesError ? "Failed to load categories." : "No categories available yet."}
+              </p>
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6">
-                {categories?.filter(c => c.active).slice(0, 6).map((category, i) => (
+                {activeCategories.map((category, i) => (
                   <motion.div key={category.id} {...fadeInUp} transition={{ delay: i * 0.05 }}>
                     <Link href={`/category/${category.slug}`}>
                       <div className="group text-center cursor-pointer">
                         <div className="aspect-square rounded-full overflow-hidden bg-secondary mb-4 border-4 border-card shadow-lg group-hover:border-primary transition-all duration-300 mx-auto w-[120px] md:w-[150px]">
                           <img 
-                            src={category.image || `https://placehold.co/200x200/e8f5e9/2d6a4f?text=${category.name}`} 
+                            src={category.image || `https://placehold.co/200x200/e8f5e9/2d6a4f?text=${encodeURIComponent(category.name)}`}
                             alt={category.name}
                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            onError={(e) => {
+                              const target = e.currentTarget;
+                              if (!target.dataset.fallback) {
+                                target.dataset.fallback = "1";
+                                target.src = `https://placehold.co/200x200/e8f5e9/2d6a4f?text=${encodeURIComponent(category.name)}`;
+                              }
+                            }}
                           />
                         </div>
                         <h3 className="font-bold text-foreground group-hover:text-primary transition-colors">{category.name}</h3>
@@ -134,13 +161,16 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Featured Products */}
+        {/* Featured / All Products */}
         <section className="py-24 bg-card border-y border-border">
           <div className="container mx-auto px-4">
             <div className="flex justify-between items-end mb-12">
               <div>
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Featured Products</h2>
+                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{productSectionTitle}</h2>
                 <div className="w-24 h-1 bg-primary rounded-full" />
+                {showingFallback && (
+                  <p className="text-sm text-muted-foreground mt-2">Browse our full collection of natural products.</p>
+                )}
               </div>
               <Link href="/shop">
                 <Button variant="ghost" className="text-primary hover:text-primary hover:bg-primary/10">
@@ -149,13 +179,28 @@ export default function Home() {
               </Link>
             </div>
 
-            {loadingFeatured ? (
+            {isLoadingProducts ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-[400px] rounded-2xl" />)}
               </div>
+            ) : featuredError && !showingFallback ? (
+              <div className="text-center py-16">
+                <p className="text-muted-foreground">Failed to load products. Please refresh the page.</p>
+                <Link href="/shop" className="mt-4 inline-block">
+                  <Button variant="outline">Browse Shop</Button>
+                </Link>
+              </div>
+            ) : displayProducts.length === 0 ? (
+              <div className="text-center py-16 flex flex-col items-center gap-4">
+                <PackageOpen className="w-16 h-16 text-muted-foreground/40" />
+                <p className="text-muted-foreground text-lg">No products available yet.</p>
+                <Link href="/shop">
+                  <Button variant="outline">Visit Shop</Button>
+                </Link>
+              </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {featuredProducts?.products.map((product, i) => (
+                {displayProducts.map((product, i) => (
                   <motion.div key={product.id} {...fadeInUp} transition={{ delay: i * 0.1 }}>
                     <ProductCard product={product} whatsappNumber={settings?.whatsapp} />
                   </motion.div>
