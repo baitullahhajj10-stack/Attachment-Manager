@@ -25,13 +25,18 @@ export default function TrackOrderPage() {
   const [search, setSearch] = useState("");
 
   const { data: order, isLoading, error } = useTrackOrder(
-    { orderId: search },
+    search,
     { query: { enabled: !!search, retry: false } }
   );
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    setSearch(orderId.trim().toUpperCase());
+    const normalized = orderId
+      .trim()
+      .replace(/[\r\n\s]+/g, "")
+      .replace(/^#+/, "")
+      .toUpperCase();
+    setSearch(normalized);
   };
 
   const status = order ? statusConfig[order.orderStatus] : null;

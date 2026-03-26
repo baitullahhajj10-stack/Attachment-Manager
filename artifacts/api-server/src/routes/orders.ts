@@ -90,8 +90,14 @@ router.post("/", async (req, res) => {
 
 router.get("/track/:orderId", async (req, res) => {
   try {
+    const normalized = req.params.orderId
+      .trim()
+      .replace(/[\r\n\s]+/g, "")
+      .replace(/^#+/, "")
+      .toUpperCase();
+
     const [order] = await db.select().from(ordersTable)
-      .where(eq(ordersTable.orderId, req.params.orderId))
+      .where(ilike(ordersTable.orderId, normalized))
       .limit(1);
 
     if (!order) return res.status(404).json({ error: "Order not found" });
