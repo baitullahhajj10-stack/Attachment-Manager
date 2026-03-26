@@ -20,10 +20,9 @@ export default function Home() {
   const { data: settings } = useGetSettings();
 
   const fadeInUp = {
-    initial: { opacity: 0, y: 30 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "-100px" },
-    transition: { duration: 0.6 }
+    initial: { opacity: 0, y: 20 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.5 }
   };
 
   // Use featured products; fall back to recent active products if no featured exist
@@ -98,7 +97,7 @@ export default function Home() {
               ].map((feature, i) => (
                 <motion.div 
                   key={i} 
-                  {...fadeInUp} transition={{ delay: i * 0.1 }}
+                  {...fadeInUp} transition={{ duration: 0.5, delay: i * 0.1 }}
                   className="flex items-center gap-4 p-6 rounded-2xl bg-background border border-border"
                 >
                   <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -133,7 +132,7 @@ export default function Home() {
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6">
                 {activeCategories.map((category, i) => (
-                  <motion.div key={category.id} {...fadeInUp} transition={{ delay: i * 0.05 }}>
+                  <motion.div key={category.id} {...fadeInUp} transition={{ duration: 0.5, delay: i * 0.05 }}>
                     <Link href={`/category/${category.slug}`}>
                       <div className="group text-center cursor-pointer">
                         <div className="aspect-square rounded-full overflow-hidden bg-secondary mb-4 border-4 border-card shadow-lg group-hover:border-primary transition-all duration-300 mx-auto w-[120px] md:w-[150px]">
@@ -201,7 +200,7 @@ export default function Home() {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {displayProducts.map((product, i) => (
-                  <motion.div key={product.id} {...fadeInUp} transition={{ delay: i * 0.1 }}>
+                  <motion.div key={product.id} {...fadeInUp} transition={{ duration: 0.5, delay: i * 0.08 }}>
                     <ProductCard product={product} whatsappNumber={settings?.whatsapp} />
                   </motion.div>
                 ))}
@@ -219,7 +218,7 @@ export default function Home() {
               
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {testimonials.slice(0, 3).map((t, i) => (
-                  <motion.div key={t.id} {...fadeInUp} transition={{ delay: i * 0.1 }} className="bg-card p-8 rounded-3xl shadow-lg border border-border text-left relative">
+                  <motion.div key={t.id} {...fadeInUp} transition={{ duration: 0.5, delay: i * 0.1 }} className="bg-card p-8 rounded-3xl shadow-lg border border-border text-left relative">
                     <div className="absolute top-8 right-8 text-accent opacity-20 text-6xl font-serif">"</div>
                     <div className="flex items-center gap-1 mb-6">
                       {[...Array(5)].map((_, star) => (
