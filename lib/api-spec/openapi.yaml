@@ -1215,6 +1215,12 @@ components:
           type: string
         address:
           type: string
+        logoUrl:
+          type: string
+          nullable: true
+        heroBannerUrl:
+          type: string
+          nullable: true
         facebookUrl:
           type: string
           nullable: true
@@ -1260,6 +1266,12 @@ components:
           type: string
         address:
           type: string
+        logoUrl:
+          type: string
+          nullable: true
+        heroBannerUrl:
+          type: string
+          nullable: true
         facebookUrl:
           type: string
           nullable: true

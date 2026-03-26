@@ -56,6 +56,7 @@ artifacts-monorepo/
 - Login at `/admin/login`
 - Dashboard with stats cards
 - CRUD for Products, Categories, Orders, Testimonials, FAQs, Site Settings
+- Image upload for: Product images (multi, drag-and-drop), Category images, Testimonial profile photos, Site logo, Hero banner (via Settings)
 
 ## Authentication
 
@@ -106,10 +107,11 @@ React + Vite frontend. Pages in `src/pages/`:
 - Admin: `admin/login.tsx`, `admin/dashboard.tsx`, `admin/products.tsx`, `admin/orders.tsx`, `admin/categories.tsx`, `admin/testimonials.tsx`, `admin/faqs.tsx`, `admin/settings.tsx`
 
 Components:
-- `layout/Navbar.tsx` — with search, cart badge, Bangla brand name
+- `layout/Navbar.tsx` — with search, cart badge, Bangla brand name; shows uploaded logo from settings if set
 - `layout/Footer.tsx` — with site links and social
 - `layout/AdminLayout.tsx` — admin sidebar navigation
 - `product/ProductCard.tsx` — product grid card
+- `admin/ImageUpload.tsx` — reusable single-image upload (drag-and-drop, preview, progress, remove, replace; max 5MB, JPEG/PNG/WebP/GIF)
 
 Contexts:
 - `CartContext.tsx` — cart state + localStorage persistence

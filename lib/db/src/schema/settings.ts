@@ -9,6 +9,8 @@ export const settingsTable = pgTable("settings", {
   whatsapp: text("whatsapp").notNull().default("8801700000000"),
   email: text("email").notNull().default("info@sundarbonorganic.com"),
   address: text("address").notNull().default("Dhaka, Bangladesh"),
+  logoUrl: text("logo_url"),
+  heroBannerUrl: text("hero_banner_url"),
   facebookUrl: text("facebook_url"),
   instagramUrl: text("instagram_url"),
   youtubeUrl: text("youtube_url"),

@@ -15,6 +15,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { ImageUpload } from "@/components/admin/ImageUpload";
 
 export default function AdminCategories() {
   const { data: categories, isLoading, refetch } = useListCategories();
@@ -141,10 +142,12 @@ export default function AdminCategories() {
               <Label>URL Slug * (kebab-case)</Label>
               <Input required value={formData.slug} onChange={e => setFormData({...formData, slug: e.target.value})} disabled={isEdit} />
             </div>
-            <div className="space-y-2">
-              <Label>Image URL</Label>
-              <Input value={formData.image} onChange={e => setFormData({...formData, image: e.target.value})} />
-            </div>
+            <ImageUpload
+              label="Category Image"
+              value={formData.image}
+              onChange={(url) => setFormData({...formData, image: url})}
+              aspectRatio="square"
+            />
             <div className="flex items-center space-x-2 pt-2">
               <Checkbox id="cat-active" checked={formData.active} onCheckedChange={(c) => setFormData({...formData, active: !!c})} />
               <Label htmlFor="cat-active">Active</Label>

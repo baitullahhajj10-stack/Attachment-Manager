@@ -45,9 +45,9 @@ export default function Home() {
         {/* Hero Section */}
         <section className="relative h-[80vh] min-h-[600px] flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0">
-            <img 
-              src={`${import.meta.env.BASE_URL}images/hero-bg.png`}
-              alt="Organic Honey and fresh ingredients"
+            <img
+              src={settings?.heroBannerUrl || `${import.meta.env.BASE_URL}images/hero-bg.png`}
+              alt="Organic products banner"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent" />

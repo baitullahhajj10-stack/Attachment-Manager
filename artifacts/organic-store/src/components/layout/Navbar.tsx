@@ -41,9 +41,18 @@ export function Navbar() {
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </Button>
             <Link href="/" className="flex items-center gap-2 hover-elevate rounded-lg p-1">
-              <div className="bg-primary text-primary-foreground p-2 rounded-xl shadow-lg">
-                <Leaf className="w-6 h-6" />
-              </div>
+              {settings?.logoUrl ? (
+                <img
+                  src={settings.logoUrl}
+                  alt={settings.brandName || "Pure Valley BD"}
+                  className="w-10 h-10 rounded-xl object-cover shadow-lg"
+                  onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+                />
+              ) : (
+                <div className="bg-primary text-primary-foreground p-2 rounded-xl shadow-lg">
+                  <Leaf className="w-6 h-6" />
+                </div>
+              )}
               <div className="flex flex-col">
                 <span className="font-bold text-xl leading-tight text-foreground">
                   {settings?.brandName || "Pure Valley BD"}

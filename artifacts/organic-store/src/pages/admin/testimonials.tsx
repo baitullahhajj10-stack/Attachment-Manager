@@ -3,7 +3,7 @@ import { AdminLayout } from "@/components/layout/AdminLayout";
 import { useAdminMe, useListTestimonials, useCreateTestimonial, useUpdateTestimonial, useDeleteTestimonial } from "@workspace/api-client-react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { useToast } from "@/hooks/use-toast";
 import { Plus, Edit, Trash2, Star } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
+import { ImageUpload } from "@/components/admin/ImageUpload";
 
 interface TestimonialForm {
   name: string;
@@ -40,8 +41,13 @@ export default function AdminTestimonials() {
   if (!authLoading && !admin) { setLocation("/admin/login"); return null; }
 
   const handleOpen = (t?: any) => {
-    if (t) { setEditing(t.id); setForm({ name: t.name, location: t.location || "", rating: t.rating, review: t.review, image: t.image || "", active: t.active }); }
-    else { setEditing(null); setForm(defaultForm); }
+    if (t) {
+      setEditing(t.id);
+      setForm({ name: t.name, location: t.location || "", rating: t.rating, review: t.review, image: t.image || "", active: t.active });
+    } else {
+      setEditing(null);
+      setForm(defaultForm);
+    }
     setOpen(true);
   };
 
@@ -56,7 +62,9 @@ export default function AdminTestimonials() {
       qc.invalidateQueries({ queryKey: ["/testimonials"] });
       toast({ title: editing ? "Testimonial updated" : "Testimonial added" });
       setOpen(false);
-    } catch { toast({ title: "Error saving testimonial", variant: "destructive" }); }
+    } catch {
+      toast({ title: "Error saving testimonial", variant: "destructive" });
+    }
   };
 
   const handleDelete = async (id: number) => {
@@ -74,10 +82,20 @@ export default function AdminTestimonials() {
           <Button onClick={() => handleOpen()} className="gap-2"><Plus className="w-4 h-4" />Add Testimonial</Button>
         </div>
         <div className="grid gap-4">
-          {isLoading ? <p>Loading...</p> : testimonials?.map(t => (
+          {isLoading ? (
+            <p className="text-muted-foreground text-sm">Loading...</p>
+          ) : testimonials?.map(t => (
             <Card key={t.id}>
-              <CardContent className="p-4 flex items-start justify-between gap-4">
-                <div className="flex-1">
+              <CardContent className="p-4 flex items-start gap-4">
+                {t.image && (
+                  <img
+                    src={t.image}
+                    alt={t.name}
+                    className="w-12 h-12 rounded-full object-cover border border-border flex-shrink-0"
+                    onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+                  />
+                )}
+                <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
                     <p className="font-medium">{t.name}</p>
                     {t.location && <span className="text-muted-foreground text-sm">— {t.location}</span>}
@@ -86,7 +104,7 @@ export default function AdminTestimonials() {
                   <div className="flex gap-0.5 mb-2">{[...Array(5)].map((_, i) => <Star key={i} className={`w-3 h-3 ${i < t.rating ? "fill-accent text-accent" : "text-muted"}`} />)}</div>
                   <p className="text-sm text-muted-foreground line-clamp-2 bangla">{t.review}</p>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex gap-2 flex-shrink-0">
                   <Button size="sm" variant="outline" onClick={() => handleOpen(t)}><Edit className="w-4 h-4" /></Button>
                   <Button size="sm" variant="destructive" onClick={() => handleDelete(t.id)}><Trash2 className="w-4 h-4" /></Button>
                 </div>
@@ -97,13 +115,20 @@ export default function AdminTestimonials() {
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent>
+        <DialogContent className="max-h-[90vh] overflow-y-auto">
           <DialogHeader><DialogTitle>{editing ? "Edit Testimonial" : "Add Testimonial"}</DialogTitle></DialogHeader>
           <div className="space-y-4">
             <div><Label>Name</Label><Input value={form.name} onChange={e => setForm({...form, name: e.target.value})} /></div>
             <div><Label>Location</Label><Input value={form.location} onChange={e => setForm({...form, location: e.target.value})} placeholder="e.g. Dhaka" /></div>
-            <div><Label>Rating (1-5)</Label><Input type="number" min={1} max={5} value={form.rating} onChange={e => setForm({...form, rating: Number(e.target.value)})} /></div>
+            <div><Label>Rating (1–5)</Label><Input type="number" min={1} max={5} value={form.rating} onChange={e => setForm({...form, rating: Number(e.target.value)})} /></div>
             <div><Label>Review</Label><Textarea value={form.review} onChange={e => setForm({...form, review: e.target.value})} rows={4} /></div>
+            <ImageUpload
+              label="Profile Photo"
+              value={form.image}
+              onChange={(url) => setForm({...form, image: url})}
+              aspectRatio="square"
+              hint="JPEG, PNG, WebP · Max 5 MB · Will be shown as a circle"
+            />
             <div className="flex items-center gap-2"><Switch checked={form.active} onCheckedChange={v => setForm({...form, active: v})} /><Label>Active</Label></div>
             <Button onClick={handleSave} className="w-full" disabled={createMutation.isPending || updateMutation.isPending}>Save</Button>
           </div>

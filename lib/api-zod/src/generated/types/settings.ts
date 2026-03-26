@@ -13,6 +13,8 @@ export interface Settings {
   whatsapp: string;
   email: string;
   address: string;
+  logoUrl?: string | null;
+  heroBannerUrl?: string | null;
   facebookUrl?: string | null;
   instagramUrl?: string | null;
   youtubeUrl?: string | null;

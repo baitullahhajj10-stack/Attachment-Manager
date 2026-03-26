@@ -7,10 +7,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
-import { Save, Store, Phone, Share2, Megaphone, Truck } from "lucide-react";
+import { Save, Store, Phone, Share2, Megaphone, Truck, Image as ImageIcon } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
+import { ImageUpload } from "@/components/admin/ImageUpload";
 
 export default function AdminSettings() {
   const [, setLocation] = useLocation();
@@ -22,6 +22,8 @@ export default function AdminSettings() {
 
   const [form, setForm] = useState({
     brandName: "", phone: "", whatsapp: "", email: "", address: "",
+    logoUrl: "",
+    heroBannerUrl: "",
     facebookUrl: "", instagramUrl: "", youtubeUrl: "",
     announcementText: "", announcementActive: false,
     deliveryChargeDhaka: 60, deliveryChargeOutside: 120, freeDeliveryAbove: 1000,
@@ -35,6 +37,8 @@ export default function AdminSettings() {
         whatsapp: settings.whatsapp || "",
         email: settings.email || "",
         address: settings.address || "",
+        logoUrl: settings.logoUrl || "",
+        heroBannerUrl: settings.heroBannerUrl || "",
         facebookUrl: settings.facebookUrl || "",
         instagramUrl: settings.instagramUrl || "",
         youtubeUrl: settings.youtubeUrl || "",
@@ -54,6 +58,8 @@ export default function AdminSettings() {
       await updateMutation.mutateAsync({
         data: {
           ...form,
+          logoUrl: form.logoUrl || null,
+          heroBannerUrl: form.heroBannerUrl || null,
           facebookUrl: form.facebookUrl || null,
           instagramUrl: form.instagramUrl || null,
           youtubeUrl: form.youtubeUrl || null,
@@ -74,6 +80,26 @@ export default function AdminSettings() {
     <AdminLayout>
       <div className="space-y-6 max-w-2xl">
         <h1 className="text-2xl font-bold">Site Settings</h1>
+
+        <Card>
+          <CardHeader><CardTitle className="flex items-center gap-2"><ImageIcon className="w-5 h-5 text-primary" />Branding Images</CardTitle></CardHeader>
+          <CardContent className="space-y-6">
+            <ImageUpload
+              label="Site Logo"
+              value={form.logoUrl}
+              onChange={(url) => setForm({...form, logoUrl: url})}
+              aspectRatio="square"
+              hint="Recommended: square PNG or SVG · Max 5 MB"
+            />
+            <ImageUpload
+              label="Hero Banner (Homepage Background)"
+              value={form.heroBannerUrl}
+              onChange={(url) => setForm({...form, heroBannerUrl: url})}
+              aspectRatio="banner"
+              hint="Recommended: 1920×600 px wide image · Max 5 MB"
+            />
+          </CardContent>
+        </Card>
 
         <Card>
           <CardHeader><CardTitle className="flex items-center gap-2"><Store className="w-5 h-5 text-primary" />Brand Information</CardTitle></CardHeader>
