@@ -55,7 +55,7 @@ export default function AboutPage() {
               </div>
               <div className="bg-gradient-to-br from-primary/5 to-accent/5 rounded-2xl p-8 text-center">
                 <div className="text-6xl mb-4">🍯</div>
-                <h3 className="text-2xl font-bold bangla text-primary mb-2">সুন্দরবন অর্গানিক</h3>
+                <h3 className="text-2xl font-bold bangla text-primary mb-2">Pure Valley BD</h3>
                 <p className="text-muted-foreground">প্রকৃতির সেরা উপহার আপনার দরজায়</p>
                 <div className="grid grid-cols-3 gap-4 mt-8">
                   <div className="text-center">
