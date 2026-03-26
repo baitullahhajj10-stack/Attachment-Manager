@@ -46,7 +46,7 @@ export function Navbar() {
               </div>
               <div className="flex flex-col">
                 <span className="font-bold text-xl leading-tight text-foreground">
-                  {settings?.brandName || "Sundarban"}
+                  {settings?.brandName || "Pure Valley BD"}
                 </span>
                 <span className="text-xs text-primary font-semibold tracking-wider uppercase">
                   Organic
