@@ -43,9 +43,7 @@ export default function AboutPage() {
             <motion.div {...fadeIn} className="grid md:grid-cols-2 gap-12 items-center">
               <div>
                 <h2 className="text-3xl font-bold mb-6 text-foreground">Our Story</h2>
-                <p className="text-muted-foreground mb-4 leading-relaxed">
-                  Sundarban Organic was born from a deep love for Bangladesh's natural bounty. We started with a simple mission: to bring the purest, most authentic natural products from Bangladesh's forests and farms directly to your doorstep.
-                </p>
+                <p className="text-muted-foreground mb-4 leading-relaxed">Pure Valley BD was born from a deep love for Bangladesh's natural bounty. We started with a simple mission: to bring the purest, most authentic natural products from Bangladesh's forests and farms directly to your doorstep.</p>
                 <p className="text-muted-foreground mb-4 leading-relaxed">
                   The Sundarbans, the world's largest mangrove forest, produces honey unlike anything else on earth. Our honey collectors brave the dense forest to bring you this liquid gold — raw, unprocessed, and bursting with natural goodness.
                 </p>
